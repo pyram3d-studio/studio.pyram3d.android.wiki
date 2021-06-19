@@ -71,7 +71,7 @@ Ahora bien, esto únicamente declara un nuevo tipo de valor dentro de nuestra ap
 * Por lo tanto, declaramos que para poder crear una pirámide, solicitamos:
 *     height: corresponde a la altura de la pirámide.
 *     side: corresponde a la medida de un lado de la base de la pirámide.
-*     OPCIONALMENTE, se puede proveer baseType, que corresponde a la cantidad de lados que tiene la pirámide o, el tipo de base.
+*     OPCIONALMENTE, se puede proveer baseType, que corresponde a la cantidad de lados que tiene la pirámide.
 *        opcionalmente se determina que la pirámide es triangular, por lo que posee tres lados.
 *     OPCIONALMENTE, se puede especificar si la pirámide es regular, por defecto asumiremos que no lo es.
 * 
@@ -102,3 +102,8 @@ class Pyramid(val height: Double, val side: Double, baseType: Int = 3, regular: 
 Una clase es como una función, se debe "ejecutar" para poder producir un resultado, sin embargo el término correcto es "instanciar". En nuestra aplicación, para poder instanciar una pirámide, se requiere explícitamente de dos valores, la altura de la pirámide, y el lado de la base, sin embargo podemos especificar cuántos lados tiene la base de la pirámide, y si esta es regular o irregular.
 
 Nótese, como en las propiedades de la pirámide, hemos declarado la mayoría con el tipo de valor `Double`, esto es debido a que es un tipo de datos de 64 bits, lo que permite efectuar operaciones matemáticas de manera más rápida, aunque reconocemos que este tipo de dato brinda un mayor márgen de error con respecto a cifras decimales, lo utilizaremos para almacenar valores reales positivos.
+
+A excepción del campo laterals, que corresponde a un conjunto de [`Triangles`](#triángulo-como-modelo)
+
+
+### Triángulo como Modelo
