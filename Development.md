@@ -33,3 +33,72 @@ Por lo cual, optamos a utilizar [Kotlin](https://kotlinlang.org) como lenguaje d
 ## Reflejo de la Captura de Requisitos
 
 > Los requisitos, son una condición o capacidad que emplea un proyecto para resolver un problema o cumplir con un objetivo determinado.
+
+Para cumplir con nuestro objetivo, utilizamos fórmulas matemáticas para calcular ciertos elementos de una figura geométrica, específicamente la pirámide cuadrángular regular.
+
+### Definición de Modelos
+
+Android trabaja con una metodología de desarrollo conocida como Modelo-Vista-Vista-Modelo (MVVM) en dónde generalmente, la información que se presenta en una vista, o una interfáz, corresponde a un dato almacenado en nuestro código, y conforme este cambie en el código, cambia en la interfáz y vice versa. Este "dato" es muy comúnmente representado por una clase.
+
+Hemos denominado dos clases dentro de nuestro proyecto las cuales le darán vida a la matemática, siendo estas [`Pyramid`](https://github.com/pyram3d-studio/studio.pyram3d.android/blob/master/app/src/main/java/studio/pyram3d/data/Pyramid.kt), designada a almacener la información de los elementos correspondientes a una pirámide, y sus cálculos; y [`Triangle`](https://github.com/pyram3d-studio/studio.pyram3d.android/blob/master/app/src/main/java/studio/pyram3d/data/Triangle.kt), pero este encargado de los cálculos y valores de un triángulo.
+
+### Pirámide como Modelo
+
+Decíamos que un modelo es un clase, una clase es la definición de un dato en la programación, y por lo que hemos definido a la pirámide como un modelo, encontramos:
+
+```kotlin
+// Definición de una pirámide como una clase.
+class Pyramid(...) {
+    // ...
+}
+```
+
+Ahora bien, esto únicamente declara un nuevo tipo de valor dentro de nuestra aplicación, pero también debemos de definir de qué se compone nuestra pirámide:
+
+> Removímos código por claridad. 
+```kotlin
+
+/**
+* En Kotlin declaramos una variable con las declarativas "val" y "var".
+* La diferencia es que la primera, no permite la modificación del valor asignado a la variable, una vez se le asigne,
+* además requiere que siempre se le asigne un valor inicial,.
+* La segunda, no requiere nada de esto, y toma como valor inical "null", o nulo.
+* 
+* Otra característica especial de Kotlin, es que nos permite definir una variable parámetro como una propiedad de una clase.
+* Por lo que no sólo podremos definir que aceptamos, por ejemplo, un dato que corresponda a la altura
+* sino poder disponer de este dato como algo propio de nuestra pirámide.
+*
+* Por lo tanto, declaramos que para poder crear una pirámide, solicitamos:
+*     height: corresponde a la altura de la pirámide.
+*     side: corresponde a la medida de un lado de la base de la pirámide.
+*     OPCIONALMENTE, se puede proveer baseType, que corresponde a la cantidad de lados que tiene la pirámide, en otras palabras, el tipo de base.
+*        opcionalmente se determina que la pirámide es triangular, por lo que posee tres lados.
+*     OPCIONALMENTE, se puede especificar si la pirámide es regular, por defecto asumiremos que no lo es.
+* 
+*/
+class Pyramid(val height: Double, val side: Double, baseType: Int = 3, regular: Boolean = false) {
+    // Representa un conjunto de triangulos, que refieren a los laterales de la piramide.
+    val laterals: HashSet<Triangle> = hashSetOf()
+
+    // Representa la altura de la base de la piramide.
+    private val baseHeight: Double
+
+    // Representa el valor del area de la base de la piramide.
+    val area: Double
+
+    // Representa el apotema de un lateral de la piramide.
+    val apothem: Double
+
+    // Representa el valor del area de los laterales de la piramide.
+    private val lateralArea: Double
+
+    // Representa el area total de la piramide.
+    val totalArea: Double
+
+    // Representa el volumen de la piramide.
+    val volume: Double
+}
+```
+Una clase es como una función, se debe "ejecutar" para poder producir un resultado, sin embargo el término correcto es "instanciar". En nuestra aplicación, para poder instanciar una pirámide, se requiere explícitamente de dos valores, la altura de la pirámide, y el lado de la base, sin embargo podemos especificar cuántos lados tiene la base de la pirámide, y si esta es regular o irregular.
+
+Nótese, como en las propiedades de la pirámide, hemos declarado la mayoría con el tipo de valor `Double`, esto es debido a que es un tipo de datos de 64 bits, lo que permite efectuar operaciones matemáticas de manera más rápida, aunque reconocemos que este tipo de dato brinda un mayor márgen de error con respecto a cifras decimales, lo utilizaremos para almacenar valores reales positivos.
