@@ -107,3 +107,18 @@ A excepción del campo laterals, que corresponde a un conjunto de [`Triangles`](
 
 
 ### Triángulo como Modelo
+
+Aunque el nombre del modelo es ambiguo, internamente reconocemos un triángulo no como las caras laterales de la pirámide, sino como los triángulos internos que se forman a partir de la altura y la base de la pirámide, en el cuál calculamos únicamente el apotema referente al triángulo lateral de la pirámide.
+
+```kotlin
+/**
+* Definimos un triángulo como una clase
+* Para poder instanciarla, necesitaremos proporcionar:
+*     height: Corresponde a la altura de la pirámide.
+*     side: Corresponde a la medida de la base del triángulo, en sí, la mitad del lado de la base de la pirámide.
+*/
+class Triangle(height: Double, side: Double) {
+    // Definimos que posee un apotema, este representa la raiz cuadrada de la suma (altura al cuadrado) mas (lado al cuadrado)
+    val apothem: Double = sqrt((height * height) + (side * side))
+}
+```
