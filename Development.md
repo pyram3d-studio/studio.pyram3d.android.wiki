@@ -122,3 +122,109 @@ class Triangle(height: Double, side: Double) {
     val apothem: Double = sqrt((height * height) + (side * side))
 }
 ```
+
+## Aplicación de Fórmulas
+
+Bien, ya habiendo definido las propiedades que calcularemos y usaremos para aplicar las fórmulas, nos encofamos en plantearlas a nivel de código.
+
+Recordemos los siguientes factores:
+
+* Nuestra App está visionada a poder proveer los cálculos de los elementos de una pirámide, para los diferentes tipos de base de estas. Sin embargo, al momento de escribir esta documentación, únicamente es posible calcular los valores de pirámides triangulares y cuadrangulares, por lo que nos enfocaremos en documentar específicamente esos cálculos.
+* El usuario **siempre** deberá proveer la medida de la altura y la medida del lado de la base de la pirámide, así mismo especificiar si esta es regular, y qué tipo de base posee.
+
+> NOTA: Es importante tener en cuenta que el valor proporcionado por el usuario con respecto al tipo de base, o cantidad de lados de la base, **siempre** será, ya sea 3, 4, 5 o 6. Ya que estos valores son predefinidos por la app, y no es editable por el usuario.
+
+
+#### Altura de la Base.
+```kotlin
+// Se removió código por claridad.
+class Pyramid(...) {
+    // ...
+    // La fórmula de la altura de la base depende de la cantidad de lados de la misma,
+    // por lo tanto, condicionamos el valor a asignar con respecto a la cantidad de lados:
+    private val baseHeight: Double = when (baseType) { // Cuando la cantidad de lados...
+        // Sea 3, o triangular
+        3 -> sqrt((side * side) - ((side / 2) * (side / 2))) // Raiz cuadrada de (lado al cuadrado) menos (medio lado al cuadrado)
+        // Sea 4, o cuadrangular
+        4 -> side // La altura de la base a usar es igual a la medida del lado de la base previamente dada por el usuario.
+        // No se implemento una formula para otro tipo de base, por defecto devolvemos 0
+        else -> 0.0
+    }
+    // ...
+}
+```
+
+#### Area de la base
+
+```kotlin
+// Se removió código por claridad.
+class Pyramid(...) {
+    // ...
+    // De igual forma, la formula a aplicar para calcular el area, varia conforme a la cantidad de lados, entonces:
+    val area: Double = when (baseType) { // Cuando la cantidad de lados...
+        // Sea 3...
+        3 -> (side * baseHeight) / 2 // el lado por la altura, entre 2
+        // Sea 4...
+        4 -> side * side // lado al cuadrado.
+        // No se implemento una formula para otro tipo de base, por defecto devolvemos 0
+        else -> 0.0
+    }
+    // ...
+}
+```
+
+#### Volumen de la piramide
+
+```kotlin
+// Se removió código por claridad.
+class Pyramid(...) {
+    // ...
+    // En este caso, la formula del volumen depende tanto de si la piramide es regular, o no, y la cantidad de lados de la base.
+    val volume: Double = if (regular) // Si la piramide es regular...
+        // Y cuando la cantidad de lados...
+        when (baseType) {
+            // Sea 3
+            3 -> (area * height) / (sqrt(3.0) / 12) // area de la base por altura, entre, raiz de 3 entre 2
+            // Sea 4
+            4 -> (area * height) / 3 // area de la base por altura, entre 3
+            // No se implemento una formula para otro tipo de base, por defecto devolvemos 0
+            else -> 0.0
+        }
+    // Cuando no sea regular,
+    else (area * height) / 3 // area de la base por altura, entre 3
+    // ...
+}
+```
+
+#### Otros calculos
+
+```kotlin
+// Se removió código por claridad.
+class Pyramid(...) {
+    // ...
+    init {
+        // Inflamos un arreglo con nulos del tamaño de la cantidad de lados del triángulo,
+        // Esto lo hacemos con la intención de rellenar dinámicamente los triángulos laterales correspondientes a la pirámide
+        // El triángulo necesita la altura de la pirámide, y la altura de la base entre 2, para poder darnos el apotema del mismo.
+        arrayOfNulls<Triangle>(baseType).iterator().forEach { _ -> this.laterals.add(Triangle(height,baseHeight / 2)) }
+
+        // Una vez generado los triángulos laterales, podemos solicitar el valor de la apotema del primero,
+        // esto porque todos los triángulos, en nuestro modelo, son congruentes.
+        apothem = if (this.laterals.any()) this.laterals.first().apothem else 0.0
+
+        // Calculamos el area de los triángulos laterales,
+        // la fórmula varía por tipo de base, entonces
+        lateralArea = when (baseType) { // Cuando la cantidad de lados de la base...
+            // Sea 3
+            3 -> ((side * 3) * apothem) / 2 // lado de la base por 3, multiplicado por el apotema, entre dos
+            // Sea 4
+            4 -> ((side * apothem) / 2) * baseType // Lado de la base por el apotema, entre dos, multiplicado por la cantidad de lados (4)
+            // No se implemento una formula para otro tipo de base, por defecto devolvemos 0
+            else -> 0.0
+        }
+
+        // El area total, es igual a la suma del area de la base, y el area lateral
+        totalArea = area + lateralArea
+    }
+}
+```
